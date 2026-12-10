@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CropSmart helps explore suitable crops using soil and weather information.">
+    <title>CropSmart</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="logo">
+    <img src="images/logo.png" alt="CropSmart Logo">
+    CropSmart
+</a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#recommend">Crop Finder</a>
+            <a href="#about">About</a>
+        </nav>
+        <a href="#recommend" class="nav-btn">Get Started</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tag">🌿 SMART AGRICULTURE TECHNOLOGY</span>
+            <h1>Grow Smarter.<br>
+                <span>Farm Better.</span>
+            </h1>
+            <p>
+                Discover suitable crops for your farmland
+                using soil nutrients and weather information.
+                Make more informed farming decisions with CropSmart.
+            </p>
+            <a href="#recommend" class="primary-btn">
+                Explore Crop Finder →
+            </a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span class="tag">OUR FEATURES</span>
+            <h2>Smart Solutions for Farmers</h2>
+            <p>Simple technology to support better crop choices.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Soil Analysis</h3>
+                <p>Enter N, P, K and soil pH values to explore crop suitability.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌦️</div>
+                <h3>Weather Details</h3>
+                <p>Check local temperature, humidity and wind speed.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌾</div>
+                <h3>Crop Suggestions</h3>
+                <p>Get crop suggestions based on the entered information.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crop Recommendation -->
+    <section class="recommend-section" id="recommend">
+        <div class="section-heading">
+            <span class="tag">CROP RECOMMENDATION TOOL</span>
+            <h2>Find Your Suitable Crop</h2>
+            <p>Enter your soil and climate details below.</p>
+        </div>
+
+        <div class="form-container">
+            <form id="cropForm">
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label for="nitrogen">Nitrogen (N)</label>
+                        <input type="number" id="nitrogen" min="0" max="200" step="any" placeholder="e.g. 90" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="phosphorus">Phosphorus (P)</label>
+                        <input type="number" id="phosphorus" min="0" max="200" step="any" placeholder="e.g. 42" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="potassium">Potassium (K)</label>
+                        <input type="number" id="potassium" min="0" max="250" step="any" placeholder="e.g. 43" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ph">Soil pH</label>
+                        <input type="number" id="ph" min="0" max="14" step="any" placeholder="e.g. 6.5" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="temperature">Temperature (°C)</label>
+                        <input type="number" id="temperature" min="-10" max="60" step="any" placeholder="e.g. 25" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rainfall">Rainfall (mm)</label>
+                        <input type="number" id="rainfall" min="0" max="10000" step="any" placeholder="e.g. 200" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="recommend-btn">
+                    🌱 Recommend My Crop
+                </button>
+            </form>
+
+            <div id="result" aria-live="polite"></div>
+
+            <!-- Weather shortcut -->
+            <div class="weather-shortcut">
+                <h3>🌦️ Check Your Local Weather</h3>
+                <p>Want to see the current weather for your area?</p>
+                <button type="button" id="openWeatherBtn" class="recommend-btn">
+                    Check Weather
+                </button>
+            </div>
+
+            <!-- Weather results -->
+            <div id="weather" class="weather-card" hidden>
+                <div class="weather-info">
+                    <h3>🌤️ Local Weather</h3>
+
+                    <input type="text" id="cityInput" placeholder="Enter your city name">
+
+                    <button type="button" id="weatherBtn" class="recommend-btn">
+                        Get Weather
+                    </button>
+
+                    <p id="weatherStatus"></p>
+                    <h4 id="weatherCondition">🌤️ Weather condition</h4>
+                </div>
+
+                <div class="weather-details">
+                    <div>
+                        <h4>🌡️ Temperature</h4>
+                        <p id="temperatureValue">-- °C</p>
+                    </div>
+
+                    <div>
+                        <h4>💧 Humidity</h4>
+                        <p id="humidityValue">-- %</p>
+                    </div>
+
+                    <div>
+                        <h4>💨 Wind Speed</h4>
+                        <p id="windSpeed">-- km/h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <span class="tag">ABOUT OUR PROJECT</span>
+            <h2>Technology Meets Agriculture</h2>
+            <p>
+                CropSmart is a basic crop recommendation system
+                developed as an academic project. It uses soil
+                nutrient values and weather information to explore
+                suitable crop choices through a simple
+                recommendation process.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>🌱 CropSmart</h2>
+        <p>Smart Agriculture for a Better Tomorrow.</p>
+        <p class="copyright">© 2026 CropSmart | Academic Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <button id="backToTop" title="Back to Top">
+    ↑
+</button>
+</body>
+</html>
